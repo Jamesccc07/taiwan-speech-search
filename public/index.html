@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政言錄</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c10;--surface:#13141a;--surface2:#1c1d26;--border:#262733;--accent:#e8c44a;--accent-dim:rgba(232,196,74,0.08);--green:#3ea66e;--text-primary:#edeae0;--text-secondary:#7d7a8e;--text-muted:#3e3c50}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text-primary);font-family:'Noto Sans TC',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.page{max-width:780px;width:100%;margin:0 auto;padding:0 20px;flex:1;display:flex;flex-direction:column}
+header{padding:32px 0 0;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand-name{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;letter-spacing:.12em}
+.brand-name b{color:var(--accent)}
+.brand-ai{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);border:1px solid rgba(232,196,74,.3);padding:2px 7px;border-radius:3px}
+.live-pill{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted)}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero{padding:44px 0 36px;text-align:center}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:clamp(24px,5vw,38px);font-weight:600;line-height:1.5;margin-bottom:12px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{font-size:13px;color:var(--text-secondary);line-height:1.9}
+.search-bar{display:flex;align-items:stretch;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px;transition:border-color .2s,box-shadow .2s}
+.search-bar:focus-within{border-color:rgba(232,196,74,.5);box-shadow:0 0 0 3px rgba(232,196,74,.06)}
+.search-icon{padding:0 12px 0 18px;display:flex;align-items:center;color:var(--text-muted);flex-shrink:0}
+textarea{flex:1;background:transparent;border:none;outline:none;color:var(--text-primary);font-family:'Noto Sans TC',sans-serif;font-size:15px;padding:16px 0;resize:none;line-height:1.6;caret-color:var(--accent);min-height:54px;max-height:130px}
+textarea::placeholder{color:var(--text-muted)}
+.send-btn{background:var(--accent);border:none;padding:0 20px;cursor:pointer;display:flex;align-items:center;color:#0b0c10;transition:background .15s,opacity .15s;flex-shrink:0}
+.send-btn:hover{background:#f0d060}
+.send-btn:disabled{opacity:.35;cursor:not-allowed}
+.hints{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;justify-content:center}
+.hint{background:none;border:1px solid var(--border);color:var(--text-muted);font-size:12px;padding:5px 13px;border-radius:20px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .15s}
+.hint:hover{border-color:rgba(232,196,74,.4);color:var(--accent);background:var(--accent-dim)}
+.chat{flex:1;display:flex;flex-direction:column;gap:24px;padding-bottom:40px}
+.msg-user{display:flex;justify-content:flex-end}
+.bubble-user{background:var(--surface2);border:1px solid var(--border);border-radius:12px 12px 2px 12px;padding:12px 16px;max-width:80%;font-size:14px;line-height:1.7}
+.msg-ai{display:flex;gap:12px;align-items:flex-start;animation:fadeUp .3s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ai-avatar{width:30px;height:30px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Noto Serif TC',serif;font-size:13px;color:var(--accent);font-weight:700}
+.ai-content{flex:1;min-width:0}
+.ai-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.searching-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--accent);border:1px solid rgba(232,196,74,.25);padding:2px 8px;border-radius:3px;background:var(--accent-dim)}
+.result-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:16px 18px;margin-bottom:12px;transition:border-color .2s}
+.result-card:hover{border-color:rgba(232,196,74,.5)}
+.card-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pol-name{font-family:'Noto Serif TC',serif;font-size:15px;font-weight:600;letter-spacing:.05em}
+.party-pill{font-size:10px;padding:2px 7px;border-radius:3px;letter-spacing:.05em}
+.dpp{background:rgba(196,57,42,.12);color:#e05a47;border:1px solid rgba(196,57,42,.2)}
+.kmt{background:rgba(30,100,200,.1);color:#5b8ee0;border:1px solid rgba(30,100,200,.18)}
+.tpp{background:rgba(30,180,160,.1);color:#3ec8b4;border:1px solid rgba(30,180,160,.18)}
+.ind{background:rgba(150,150,150,.1);color:#999;border:1px solid rgba(150,150,150,.18)}
+.date-mono{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);margin-left:auto}
+.src-badge{font-size:10px;color:var(--text-muted);border:1px solid var(--border);padding:2px 7px;border-radius:3px}
+.speech{font-family:'Noto Serif TC',serif;font-size:14px;line-height:2.1;letter-spacing:.02em;margin-bottom:12px}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border)}
+.ctx-note{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted)}
+.copy-btn{background:none;border:1px solid var(--border);color:var(--text-muted);font-size:11px;padding:4px 10px;border-radius:4px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .15s}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ai-text{font-size:14px;line-height:1.9;color:var(--text-secondary);margin-bottom:14px}
+.thinking{display:flex;gap:5px;padding:8px 0}
+.thinking span{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:bounce 1.2s infinite both;opacity:.6}
+.thinking span:nth-child(2){animation-delay:.18s}
+.thinking span:nth-child(3){animation-delay:.36s}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(-4px);opacity:1}}
+.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 0 60px;gap:10px}
+.welcome-icon{font-size:38px;opacity:.2;margin-bottom:6px}
+.welcome-title{font-family:'Noto Serif TC',serif;font-size:17px;color:var(--text-secondary);font-weight:600}
+.welcome-sub{font-size:13px;color:var(--text-muted);line-height:1.9;max-width:320px}
+.error-msg{background:rgba(196,57,42,.08);border:1px solid rgba(196,57,42,.2);border-radius:8px;padding:14px 18px;font-size:13px;color:#e05a47;line-height:1.7}
+footer{text-align:center;padding:18px 0 24px;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:.05em;line-height:2}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<div class="brand"><div class="brand-name">政<b>言</b>錄</div><div class="brand-ai">AI SEARCH</div></div>
+<div class="live-pill"><div class="live-dot"></div>LIVE SEARCH</div>
+</header>
+<div class="hero">
+<h1>查詢台灣政治人物<br>說過的<em>每一句話</em></h1>
+<p>直接用中文問，AI 即時上網搜尋並整理發言給您</p>
+</div>
+<div class="search-bar">
+<div class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+<textarea id="queryInput" placeholder="例：賴清德說過哪些關於核電的話？" rows="1"></textarea>
+<button class="send-btn" id="sendBtn" onclick="handleSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M22 2L11 13M22 2 15 22 11 13 2 9l20-7z"/></svg></button>
+</div>
+<div class="hints" id="hints">
+<button class="hint" onclick="fillAndSearch('賴清德說過哪些關於核電的話？')">賴清德談核電</button>
+<button class="hint" onclick="fillAndSearch('柯文哲對居住正義有什麼立場？')">柯文哲談居住正義</button>
+<button class="hint" onclick="fillAndSearch('韓國瑜談兩岸關係說過什麼？')">韓國瑜談兩岸</button>
+<button class="hint" onclick="fillAndSearch('黃國昌在立法院質詢過什麼？')">黃國昌院內質詢</button>
+</div>
+<div class="chat" id="chat">
+<div class="welcome" id="welcome">
+<div class="welcome-icon">🗣️</div>
+<div class="welcome-title">直接用中文問我</div>
+<div class="welcome-sub">不需要精確關鍵詞，告訴我想查誰、什麼議題，AI 會即時上網找發言給您。</div>
+</div>
+</div>
+</div>
+<footer>AI 搜尋結果來自公開網路資料，請以原始來源為準 · 僅供個人研究參考</footer>
+<script>
+let isLoading=false;
+const ta=document.getElementById('queryInput');
+ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,130)+'px'});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();handleSearch()}});
+function fillAndSearch(text){ta.value=text;ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,130)+'px';handleSearch()}
+async function handleSearch(){
+const q=ta.value.trim();if(!q||isLoading)return;
+document.getElementById('welcome').style.display='none';
+document.getElementById('hints').style.display='none';
+appendUserMsg(q);ta.value='';ta.style.height='auto';
+const aiEl=appendAIThinking();isLoading=true;
+document.getElementById('sendBtn').disabled=true;
+try{
+const res=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q})});
+const data=await res.json();
+if(!res.ok)throw new Error(data.error||'搜尋失敗');
+let parsed=null;
+try{const clean=data.text.replace(/```json\n?|```/g,'').trim();parsed=JSON.parse(clean)}catch{}
+replaceAIContent(aiEl,parsed,data.text,q);
+}catch(err){replaceAIError(aiEl,err.message)}
+finally{isLoading=false;document.getElementById('sendBtn').disabled=false}
+}
+function appendUserMsg(text){
+const chat=document.getElementById('chat');
+const div=document.createElement('div');div.className='msg-user';
+div.innerHTML=`<div class="bubble-user">${esc(text)}</div>`;
+chat.appendChild(div);div.scrollIntoView({behavior:'smooth',block:'end'})
+}
+function appendAIThinking(){
+const chat=document.getElementById('chat');
+const div=document.createElement('div');div.className='msg-ai';
+div.innerHTML=`<div class="ai-avatar">言</div><div class="ai-content"><div class="ai-label">政言錄 AI <span class="searching-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>正在搜尋網路…</span></div><div class="thinking"><span></span><span></span><span></span></div></div>`;
+chat.appendChild(div);div.scrollIntoView({behavior:'smooth',block:'end'});return div
+}
+function replaceAIContent(el,parsed,rawText,query){
+const content=el.querySelector('.ai-content');
+if(parsed&&Array.isArray(parsed.results)){
+const{summary,results,note}=parsed;
+let html=`<div class="ai-label">政言錄 AI &nbsp;·&nbsp; 找到 ${results.length} 筆發言</div>`;
+if(summary)html+=`<p class="ai-text">${esc(summary)}</p>`;
+if(results.length===0){html+=`<div class="error-msg">⚠️ 找不到相關發言。${note?esc(note):'請換個方式提問。'}</div>`}
+else{results.forEach(r=>{const pc={dpp:'dpp',kmt:'kmt',tpp:'tpp',ind:'ind'}[r.party]||'ind';
+html+=`<div class="result-card"><div class="card-top"><span class="pol-name">${esc(r.politician||'—')}</span><span class="party-pill ${pc}">${esc(r.partyLabel||'')}</span><span class="date-mono">📅 ${esc(r.date||'日期不明')}</span><span class="src-badge">${esc(r.source||'')}</span></div><div class="speech">${esc(r.speech||'')}</div><div class="card-footer"><span class="ctx-note">📍 ${esc(r.context||r.topic||'')}</span><button class="copy-btn" onclick="copyText(this,\`${escAttr(r.speech)}\`)">複製</button></div></div>`})}
+if(note&&results.length>0)html+=`<p class="ai-text" style="font-size:12px;color:var(--text-muted);margin-top:6px">※ ${esc(note)}</p>`;
+content.innerHTML=html
+}else{content.innerHTML=`<div class="ai-label">政言錄 AI</div><p class="ai-text">${esc(rawText)}</p>`}
+el.scrollIntoView({behavior:'smooth',block:'end'})
+}
+function replaceAIError(el,msg){
+el.querySelector('.ai-content').innerHTML=`<div class="ai-label">政言錄 AI</div><div class="error-msg">搜尋時發生問題：${esc(msg)}<br>請稍後再試。</div>`
+}
+function copyText(btn,text){navigator.clipboard.writeText(text).then(()=>{btn.textContent='已複製 ✓';setTimeout(()=>btn.textContent='複製',1800)})}
+function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function escAttr(s){return String(s||'').replace(/`/g,'\\`').replace(/\$/g,'\\$')}
+</script>
+</body>
+</html>
